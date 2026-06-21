@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de Producto</title>
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <!-- MENÚ SUPERIOR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">IDT</a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Inicio</a>
+                <a class="nav-link" href="index.html">Productos</a>
+                <a class="nav-link" href="nosotros.html">Nosotros</a>
+                <a class="nav-link" href="Contacto.html">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <h1>Detalle de Producto</h1>
+
+        <img id="imagen" src="" class="img-fluid mb-2" width="260">
+
+        <h3 id="titulo" class="text-primary"></h3>
+
+        <h5 id="precio"></h5>
+
+        <p id="descripcion" class="fs-5 fw-bold"></p>
+
+        <!-- BOTÓN VOLVER -->
+        <div class="text-center mt-4">
+            <a href="index.html" class="btn btn-primary btn-lg px-5">
+                Volver
+            </a>
+        </div>
+
+    </div>
+
+    <footer class="bg-light text-center p-3 fixed-bottom">
+        Mensajes del Sistema.
+    </footer>
+
+    <script>
+        const productos = {
+            1: {
+                titulo: "Curso de JAVA",
+                precio: "Gs. 150000",
+                imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlBUX3J0hKHumyOyoHCHGNKNb_-5ZBsO66Fg&s",
+                descripcion: "JAVA es un lenguaje que nos permitirá introducirnos en el ambiente del software libre, creando aplicaciones de escritorio, web y móviles."
+            },
+            2: {
+                titulo: "Curso de Programación con PHP",
+                precio: "Gs. 180000",
+                imagen: "https://emiliopm.com/wp-content/uploads/2018/11/PHPAV-0-FB.jpg",
+                descripcion: "Con este curso serás capaz de adquirir los conocimientos necesarios para desarrollar sitios web dinámicos utilizando PHP."
+            },
+            3: {
+                titulo: "Curso Intensivo de Introducción a la Programación – (Curso de Verano)",
+                precio: "Gs. 20000",
+                imagen: "https://storage.googleapis.com/media-breathecode/68142ae0f78a4ef794b7bf0d26b7e4d7c0c2c66570346195a342f5f57f94e50b",
+                descripcion: "Muchas veces pensamos en crear nuestros propios programas de computadora, pero no tenemos los conocimientos necesarios sobre cómo hacerlo o por dónde comenzar. Este taller te enseñará a programar utilizando pseudocódigo y SL2."
+            },
+            4: {
+                titulo: "Curso de Webmaster",
+                precio: "Gs. 220000",
+                imagen: "https://news.infomaniak.com/wp-content/uploads/2020/05/trouver-un-webmaster-infomaniak.png",
+                descripcion: "El curso de Webmaster ofrece en forma teórica y práctica cada aspecto del diseño, estructuración y administración de sitios web."
+            },
+            5: {
+                titulo: "Curso de HTML y CSS",
+                precio: "Gs. 120000",
+                imagen: "https://i.ytimg.com/vi/ELSm-G201Ls/maxresdefault.jpg",
+                descripcion: "Aprende a crear páginas web utilizando HTML para la estructura y CSS para el diseño visual."
+            },
+            6: {
+                titulo: "Curso de Bootstrap",
+                precio: "Gs. 130000",
+                imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT24sw356PRyEnQX0kHl7Bk3yoTPVGa_35NSw&s",
+                descripcion: "Aprende a diseñar páginas web responsive usando componentes, grillas, botones, tarjetas y utilidades de Bootstrap."
+            }
+        };
+
+        const parametros = new URLSearchParams(window.location.search);
+        const id = parametros.get("producto");
+
+        const producto = productos[id];
+
+        document.getElementById("imagen").src = producto.imagen;
+        document.getElementById("titulo").textContent = producto.titulo;
+        document.getElementById("precio").textContent = producto.precio;
+        document.getElementById("descripcion").textContent = producto.descripcion;
+    </script>
+
+    <script src="./js/bootstrap.js"></script>
+
+</body>
+</html>
